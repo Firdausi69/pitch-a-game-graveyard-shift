@@ -34,11 +34,16 @@ function guard(line: string): void {
   }
 }
 
-// The pitch only lands if the two load-bearing details stay in:
-// the dead filing complaints (the mechanic) and the strike (the
-// twist). Refuse to write a version that lost either.
+// The pitch only lands if the three load-bearing details stay in:
+// the game name up front (the hook), the dead filing complaints
+// (the mechanic), and the strike (the twist). Refuse to write a
+// version that lost any of them.
 function guardPitchVoice(line: string): void {
   const lower = line.toLowerCase();
+  const colon = line.indexOf(":");
+  if (colon < 3 || colon > 40) {
+    throw new Error("voice broken: the game name hook is missing");
+  }
   if (!lower.includes("complaints")) {
     throw new Error("voice broken: the complaints mechanic is missing");
   }
